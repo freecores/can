@@ -307,7 +307,7 @@ begin
     tx_point <= 1'b0;
   else
     tx_point <=#Tp ~tx_point & seg2 & (  clk_en & (quant_cnt[2:0] == time_segment2)
-                                       | (clk_en | clk_en_q) & (resync | hard_sync)
+                                       | (clk_en | clk_en_q) & (hard_sync | (resync | resync_latched) & sync_window)
                                       );    // When transmitter we should transmit as soon as possible.
 end
 
