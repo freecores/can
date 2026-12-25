@@ -1991,7 +1991,7 @@ begin
     begin
       if (set_reset_mode)
         tx_err_cnt <=#Tp 9'd128;
-      else if ((tx_err_cnt > 9'd0) & (tx_successful | bus_free))
+      else if ((tx_err_cnt > 9'd0) & (tx_successful | bus_free & node_bus_off))
         tx_err_cnt <=#Tp tx_err_cnt - 1'h1;
       else if (transmitter & (~arbitration_lost))
         begin
